@@ -1,0 +1,337 @@
+:root {
+    --bg: #f3efe6;
+    --ink: #122620;
+    --ink-soft: #2f4b43;
+    --card: rgba(255, 255, 255, 0.76);
+    --accent: #e85d2a;
+    --accent-2: #f2b134;
+    --line: rgba(18, 38, 32, 0.16);
+    --shadow: 0 22px 48px rgba(18, 38, 32, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at 14% 12%, #fff8e2 0%, transparent 42%),
+        radial-gradient(circle at 87% 84%, #ffe2d7 0%, transparent 38%),
+        linear-gradient(135deg, #f2efe4 0%, #ebe7dd 100%);
+    padding: 1.2rem;
+    overflow-x: hidden;
+}
+
+.bg-glow {
+    position: fixed;
+    border-radius: 999px;
+    filter: blur(32px);
+    z-index: -1;
+    opacity: 0.55;
+}
+
+.bg-glow-a {
+    width: 280px;
+    height: 280px;
+    top: -88px;
+    right: -76px;
+    background: var(--accent-2);
+}
+
+.bg-glow-b {
+    width: 220px;
+    height: 220px;
+    bottom: -70px;
+    left: -50px;
+    background: var(--accent);
+}
+
+.site-header,
+main,
+footer {
+    width: min(1080px, 100%);
+    margin: 0 auto;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.4rem;
+    margin-bottom: 2rem;
+    padding: 0.6rem 0;
+}
+
+.brand {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1rem;
+    letter-spacing: 0.26em;
+    font-weight: 600;
+}
+
+nav {
+    display: flex;
+    gap: 1.1rem;
+}
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.94rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color 180ms ease;
+}
+
+nav a:hover {
+    border-color: var(--ink);
+}
+
+.hero {
+    animation: rise 720ms ease both;
+}
+
+.eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.83rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin: 0;
+    color: var(--ink-soft);
+}
+
+h1 {
+    margin: 0.8rem 0;
+    font-size: clamp(2rem, 8vw, 4.8rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.lead {
+    max-width: 58ch;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+}
+
+.btn {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.62rem 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(18, 38, 32, 0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(130deg, var(--accent), var(--accent-2));
+    color: #10231e;
+    border-color: transparent;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--ink);
+}
+
+.btn-ghost {
+    margin-top: 0.8rem;
+    background: transparent;
+    color: var(--ink-soft);
+}
+
+.status-banner {
+    margin-top: 0.9rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.74);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8rem;
+}
+
+.status-banner.error {
+    border-color: rgba(224, 71, 39, 0.55);
+    color: #a12f14;
+}
+
+.status-banner.ok {
+    border-color: rgba(44, 122, 77, 0.45);
+    color: #1d6c40;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 2rem;
+    animation: rise 760ms 140ms ease both;
+}
+
+.card,
+.panel {
+    background: var(--card);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card {
+    padding: 1rem 1rem 1.2rem;
+}
+
+.card h2 {
+    margin: 0.2rem 0;
+    font-size: 1.1rem;
+}
+
+.card p {
+    margin: 0;
+    color: var(--ink-soft);
+}
+
+.split {
+    margin-top: 1.2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+    animation: rise 800ms 220ms ease both;
+}
+
+.split-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.panel {
+    padding: 1rem;
+}
+
+.panel h3 {
+    margin-top: 0.2rem;
+    margin-bottom: 0.8rem;
+    font-size: 1.15rem;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0.9rem 0;
+}
+
+.form-grid {
+    display: grid;
+    gap: 0.72rem;
+}
+
+label {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    display: grid;
+    gap: 0.34rem;
+}
+
+input,
+select {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.63rem 0.72rem;
+    font-size: 0.94rem;
+    background: rgba(255, 255, 255, 0.84);
+    color: var(--ink);
+}
+
+.hint {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+    margin: 0.45rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+.jobs-output {
+    margin-top: 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    min-height: 180px;
+    max-height: 360px;
+    overflow: auto;
+    padding: 0.6rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.job-item {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.55rem;
+    background: rgba(255, 255, 255, 0.86);
+}
+
+.job-item p {
+    margin: 0.2rem 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+}
+
+.job-item strong {
+    color: var(--ink);
+}
+
+footer {
+    margin-top: 1.1rem;
+    text-align: center;
+    color: var(--ink-soft);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(14px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    .cards,
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+}

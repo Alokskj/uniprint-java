@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniPrint | Smart Print Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="bg-glow bg-glow-a"></div>
+<div class="bg-glow bg-glow-b"></div>
+
+<header class="site-header">
+    <div class="brand">UNIPRINT</div>
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#auth-panel">Auth</a>
+        <a href="#jobs-panel">Jobs</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <p class="eyebrow">Campus Print Management</p>
+        <h1>Print Faster.<br />Pay Smarter.<br />Queue Less.</h1>
+        <p class="lead">
+            Connected frontend for user auth, file upload, and print-job management.
+            Actions below call your Spring Boot backend endpoints directly.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="#print-form">Create Print Job</a>
+            <button id="health-check" class="btn btn-secondary" type="button">API Health Check</button>
+        </div>
+        <p id="status-banner" class="status-banner" aria-live="polite">Ready.</p>
+    </section>
+
+    <section id="features" class="cards">
+        <article class="card">
+            <h2>PDF Aware</h2>
+            <p>Automatic page counting and amount preview before submission.</p>
+        </article>
+        <article class="card">
+            <h2>Secure Auth</h2>
+            <p>JWT + OAuth-ready backend endpoints for protected operations.</p>
+        </article>
+        <article class="card">
+            <h2>Smart Queue</h2>
+            <p>Create and track print jobs with clear status visibility.</p>
+        </article>
+    </section>
+
+    <section id="workflow" class="split split-3">
+        <div class="panel" id="auth-panel">
+            <h3>Authentication</h3>
+            <form id="login-form" class="form-grid" action="#" method="post">
+                <label>
+                    Email
+                    <input id="login-email" type="email" placeholder="student@college.edu" required />
+                </label>
+                <label>
+                    Password
+                    <input id="login-password" type="password" placeholder="••••••••" required />
+                </label>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+            <hr />
+            <form id="register-form" class="form-grid" action="#" method="post">
+                <label>
+                    Username
+                    <input id="register-username" type="text" placeholder="alok123" required />
+                </label>
+                <label>
+                    Email
+                    <input id="register-email" type="email" placeholder="student@college.edu" required />
+                </label>
+                <label>
+                    Password
+                    <input id="register-password" type="password" minlength="6" placeholder="At least 6 chars" required />
+                </label>
+                <button type="submit" class="btn btn-secondary">Create Account</button>
+            </form>
+            <button id="logout-btn" class="btn btn-ghost" type="button">Logout</button>
+        </div>
+
+        <div id="print-form" class="panel">
+            <h3>Create Print Job</h3>
+            <form id="upload-form" class="form-grid" action="#" method="post">
+                <label>
+                    Upload PDF
+                    <input id="upload-file" type="file" accept="application/pdf" required />
+                </label>
+                <button type="submit" class="btn btn-secondary">Upload File</button>
+            </form>
+            <p id="uploaded-path" class="hint">No file uploaded yet.</p>
+            <hr />
+            <form id="print-job-form" class="form-grid" action="#" method="post">
+                <label>
+                    File Path
+                    <input id="file-path" type="text" placeholder="uploads/assignment.pdf" required />
+                </label>
+                <label>
+                    Printer Name
+                    <input id="printer-name" type="text" placeholder="Library-Printer-01" />
+                </label>
+                <label>
+                    Copies
+                    <input id="copies" type="number" min="1" value="1" required />
+                </label>
+                <label>
+                    Color Mode
+                    <select id="color-mode">
+                        <option value="grayscale">grayscale</option>
+                        <option value="color">color</option>
+                    </select>
+                </label>
+                <label>
+                    Orientation
+                    <select id="orientation">
+                        <option value="portrait">portrait</option>
+                        <option value="landscape">landscape</option>
+                    </select>
+                </label>
+                <button type="submit" class="btn btn-primary">Submit Job</button>
+            </form>
+        </div>
+
+        <div id="jobs-panel" class="panel">
+            <h3>Your Jobs</h3>
+            <button id="refresh-jobs" class="btn btn-secondary" type="button">Refresh Jobs</button>
+            <div id="jobs-output" class="jobs-output">No jobs loaded.</div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>UniPrint Web Client • Connected to /api/auth and /api/print.</p>
+</footer>
+<script src="./app.js"></script>
+</body>
+</html>
